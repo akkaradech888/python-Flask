@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %} เพิ่มผู้ใช้งานใหม่
+{% endblock title %}
+{% block content %}
+
+<!-- Hero Section -->
+<div class="hero-section">
+  <div class="container">
+    <h1 class="hero-title">ลงทะเบียนผู้ใช้งานใหม่</h1>
+    <p class="hero-subtitle">กรุณากรอกข้อมูลที่ครบถ้วนเพื่อสร้างบัญชีผู้ใช้งาน</p>
+  </div>
+</div>
+
+<!-- Form Section -->
+<div class="container form-section">
+  <div class="form-container">
+    <form action="{{ url_for('add') }}" method="post" class="user-form">
+      
+      <!-- Name Field -->
+      <div class="form-group">
+        <label for="Name" class="form-label">
+          <i class="material-icons form-icon">person</i>
+          ชื่อ
+        </label>
+        <input 
+          type="text" 
+          id="Name"
+          name="Name" 
+          class="form-input" 
+          placeholder="กรุณากรอกชื่อจริง"
+          required
+        >
+      </div>
+
+      <!-- Phone Field -->
+      <div class="form-group">
+        <label for="Phone" class="form-label">
+          <i class="material-icons form-icon">phone</i>
+          เบอร์โทรศัพท์
+        </label>
+        <input 
+          type="tel" 
+          id="Phone"
+          name="Phone" 
+          class="form-input" 
+          placeholder="เช่น 0812345678"
+          required
+        >
+      </div>
+
+      <!-- Email Field -->
+      <div class="form-group">
+        <label for="Email" class="form-label">
+          <i class="material-icons form-icon">email</i>
+          อีเมล
+        </label>
+        <input 
+          type="email" 
+          id="Email"
+          name="Email" 
+          class="form-input" 
+          placeholder="เช่น user@example.com"
+          required
+        >
+      </div>
+
+      <!-- Age Field -->
+      <div class="form-group">
+        <label for="Age" class="form-label">
+          <i class="material-icons form-icon">cake</i>
+          อายุ
+        </label>
+        <input 
+          type="number" 
+          id="Age"
+          name="Age" 
+          class="form-input" 
+          placeholder="เช่น 25"
+          min="1"
+          max="120"
+          required
+        >
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-submit">
+          <i class="material-icons left">person_add</i>
+          ลงทะเบียน
+        </button>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">
+          <i class="material-icons left">arrow_back</i>
+          ยกเลิก
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="/static/css/style.css">
+  <title>
+    {% block title %}ระบบจัดการผู้ใช้งาน{% endblock title %}
+  </title>
+</head>
+<body>
+  <!-- Navigation Navbar -->
+  <nav class="navbar-custom">
+    <div class="nav-wrapper">
+      <!-- Mobile Menu Toggle -->
+      <a href="#" data-target="mobile-nav" class="sidenav-trigger left">
+        <i class="material-icons">menu</i>
+      </a>
+      
+      <!-- Logo Section -->
+      <a href="{{ url_for('index')}}" class="brand-logo navbar-brand">
+        <svg class="logo-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#4f46e5;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <!-- Background Circle -->
+          <circle cx="20" cy="20" r="19" fill="url(#logoGradient)" />
+          <!-- User Icon -->
+          <circle cx="20" cy="13" r="5" fill="white" />
+          <path d="M 12 28 Q 12 22 20 22 Q 28 22 28 28" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span class="logo-text">UserHub</span>
+      </a>
+      
+      <!-- Desktop Navigation Menu -->
+      <ul class="right hide-on-med-and-down nav-menu">
+        <li {% if request.endpoint == "index" %} class="active" {% endif %}>
+          <a href="{{ url_for('index')}}" class="nav-link">
+            <i class="material-icons left">home</i>หน้าแรก
+          </a>
+        </li>
+        <li {% if request.endpoint == "content" %} class="active" {% endif %}>
+          <a href="{{ url_for('content')}}" class="nav-link">
+            <i class="material-icons left">article</i>เนื้อหา
+          </a>
+        </li>
+        <li {% if request.endpoint == "about" %} class="active" {% endif %}>
+          <a href="{{ url_for('about')}}" class="nav-link">
+            <i class="material-icons left">info</i>เกี่ยวกับฉัน
+          </a>
+        </li>
+        <li {% if request.endpoint == "contact" %} class="active" {% endif %}>
+          <a href="{{ url_for('contact')}}" class="nav-link">
+            <i class="material-icons left">mail</i>ติดต่อ
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation Side Menu -->
+  <ul id="mobile-nav" class="sidenav">
+    <li class="sidenav-header">
+      <div class="user-view">
+        <div class="background"></div>
+        <a href="#" class="sidenav-close"><i class="material-icons">close</i></a>
+        <span class="white-text name">เมนู</span>
+      </div>
+    </li>
+    <li {% if request.endpoint == "index" %} class="active" {% endif %}>
+      <a href="{{ url_for('index')}}" class="waves-effect">หน้าแรก</a>
+    </li>
+    <li {% if request.endpoint == "content" %} class="active" {% endif %}>
+      <a href="{{ url_for('content')}}" class="waves-effect">เนื้อหา</a>
+    </li>
+    <li {% if request.endpoint == "about" %} class="active" {% endif %}>
+      <a href="{{ url_for('about')}}" class="waves-effect">เกี่ยวกับฉัน</a>
+    </li>
+    <li {% if request.endpoint == "contact" %} class="active" {% endif %}>
+      <a href="{{ url_for('contact')}}" class="waves-effect">ติดต่อ</a>
+    </li>
+  </ul>
+
+  <!-- Main Content -->
+  <main class="site-main">
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="page-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col l6 s12">
+          <h5 class="white-text">UserHub</h5>
+          
+        </div>
+      
+    <div class="footer-copyright">
+      <div class="container">
+        © 2026 UserHub. สงวนสิทธิ์ทั้งหมด
+      
+     </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var sidenav = document.querySelectorAll('.sidenav');
+      M.Sidenav.init(sidenav);
+    });
+  </script>
+</body>
+</html>

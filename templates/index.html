@@ -1,0 +1,55 @@
+{% extends "base.html" %} 
+{% block title %}
+{% endblock title %} {% block content %}
+
+<!-- Hero Section -->
+<div class="hero-section">
+  <div class="container">
+    <h1 class="hero-title">จัดการผู้ใช้งาน</h1>
+    <p class="hero-subtitle">ดูรายชื่อและจัดการผู้ใช้งานทั้งหมดในระบบ</p>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="container main-content">
+  <div class="content-header">
+    <h2 class="section-title">รายชื่อผู้ใช้งานที่อยู่บนระบบ</h2>
+    <a href="{{ url_for('add') }}" class="btn btn-primary">
+      <i class="material-icons left">person_add</i>
+      ลงทะเบียนผู้ใช้งานใหม่
+    </a>
+  </div>
+
+  {% if user %}
+  <div class="table-container">
+    <table class="table-users">
+      <thead>
+        <tr>
+          <th>ชื่อ</th>
+          <th>เบอร์โทรศัพท์</th>
+          <th>อีเมล</th>
+          <th>อายุ</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for i in user %}
+        <tr class="user-row">
+          <td class="user-name"><strong>{{ i.Name }}</strong></td>
+          <td class="user-phone"><i class="material-icons mini">phone</i> {{ i.Phone }}</td>
+          <td class="user-email"><i class="material-icons mini">email</i> {{ i.Email }}</td>
+          <td class="user-age">{{ i.Age }} ปี</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <i class="material-icons empty-icon">person_outline</i>
+    <p>ไม่มีผู้ใช้งานในระบบ</p>
+    <a href="{{ url_for('add') }}" class="btn btn-primary">สร้างผู้ใช้งานใหม่</a>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}
